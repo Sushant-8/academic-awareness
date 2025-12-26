@@ -1,0 +1,384 @@
+body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #f4f4f4; padding: 20px; margin: 0; color: #333; }
+.container { max-width: 950px; margin: auto; background: #fff; padding: 28px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+
+.add-event { display: flex; align-items: flex-end; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+.time-group { display: flex; flex-direction: column; gap: 4px; }
+.time-label { font-size: 11px; text-transform: uppercase; color: #777; font-weight: bold; }
+
+input, select { padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px; }
+button { padding: 10px 16px; background: #111; color: white; border: none; border-radius: 4px; cursor: pointer; transition: all 0.2s; font-weight: bold; }
+button:hover { background: #333; transform: translateY(-1px); }
+
+.delete { background: #dc3545; padding: 5px 10px; height: auto; font-size: 12px; }
+
+/* HOVER ANIMATION FOR LIST ITEMS */
+li, .event-card {
+  list-style: none; background: #f8f9fa; margin-bottom: 10px; padding: 12px 16px; border-radius: 6px;
+  display: flex; justify-content: space-between; align-items: center; border-left: 5px solid #111;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+li:hover, .event-card:hover { 
+  transform: translateY(-3px); 
+  box-shadow: 0 6px 12px rgba(0,0,0,0.08); 
+}
+
+/* Grid Layout */
+#weeklyGrid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; min-width: 800px; margin-top: 15px; }
+.day-cell { background: #fdfdfd; min-height: 150px; padding: 10px; border-radius: 6px; border: 1px solid #eee; display: flex; flex-direction: column; }
+.day-cell strong { text-align: center; display: block; font-size: 12px; color: #555; }
+
+.mini-card { 
+  display: flex; justify-content: space-between; align-items: center; 
+  padding: 4px 6px; margin-bottom: 4px; font-size: 10px; 
+  background: #fff; border: 1px solid #ddd; border-left: 3px solid #111; border-radius: 3px; 
+}
+
+.time-badge { background: #e9ecef; padding: 4px 8px; border-radius: 4px; font-weight: bold; font-size: 13px; }
+.venue-badge { background: #d1ecf1; color: #0c5460; padding: 4px 8px; border-radius: 4px; font-size: 12px; margin-left: 10px; }
+
+li.type-assignment { border-left-color: #007bff !important; }
+li.type-quiz { border-left-color: #ffc107 !important; }
+li.type-exam { border-left-color: #dc3545 !important; }
+li.type-lab { border-left-color: #28a745 !important; }
+
+li span, .lecture-info div {
+  line-height: 1.4;
+}
+
+li small, .lecture-info small {
+  color: #666;
+  font-size: 12px;
+  display: block; /* Puts name on a new line */
+}
+
+/* Make sure the event cards have enough height for two lines of text */
+.event-card {
+  min-height: 50px;
+}
+
+/* Ensure the list item is a full-width container */
+li {
+  padding: 18px 20px !important; /* Larger padding for better feel */
+}
+
+/* Container for the content to keep it on one row */
+.deadline-main-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.deadline-info {
+  display: flex;
+  align-items: center;
+  gap: 20px; /* Space between Course, Type, and Date */
+  flex-wrap: nowrap;
+}
+
+/* Font Size Increases */
+.deadline-course {
+  font-size: 18px;
+  min-width: 250px; /* Keeps codes aligned */
+}
+
+.deadline-type {
+  font-size: 16px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #444;
+  background: #eee;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.deadline-date {
+  font-size: 17px;
+  color: #222;
+  font-weight: 500;
+}
+
+/* Mobile Responsiveness: stack if the screen is too small */
+@media (max-width: 600px) {
+  .deadline-info {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+  .deadline-main-row {
+    align-items: flex-start;
+  }
+}
+
+
+/* Container for the single-row logic */
+.row-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.main-info {
+  display: flex;
+  align-items: center;
+  gap: 25px; /* Big gap to separate info */
+  flex-grow: 1;
+}
+
+/* Font size increases */
+.code-name {
+  font-size: 18px;
+  min-width: 280px; /* Ensures vertical alignment */
+}
+
+.date-display, .time-badge {
+  font-size: 17px;
+  font-weight: 500;
+  color: #222;
+}
+
+.event-tag {
+  font-size: 14px;
+  font-weight: bold;
+  text-transform: uppercase;
+  background: #f0f0f0;
+  padding: 4px 10px;
+  border-radius: 4px;
+  min-width: 100px;
+  text-align: center;
+}
+
+/* Adjusting the card size */
+li, .event-card {
+  padding: 15px 20px !important;
+  margin-bottom: 12px;
+  border-radius: 8px;
+}
+
+/* Make Today's Schedule badges look cleaner */
+.time-badge {
+  background: #e3f2fd;
+  color: #0d47a1;
+  padding: 5px 12px;
+  border-radius: 6px;
+}
+
+.venue-badge {
+  font-size: 16px;
+  color: #555;
+}
+
+/* Fix for small screens so it doesn't break */
+@media (max-width: 800px) {
+  .main-info {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}
+
+/* Dark Mode Variables */
+body.dark-mode {
+  background: #121212;
+  color: #e0e0e0;
+}
+
+body.dark-mode .container, 
+body.dark-mode #loadIndicatorContainer,
+body.dark-mode #inlineAddCourse,
+body.dark-mode #lectureForm,
+body.dark-mode .day-cell {
+  background: #1e1e1e !important;
+  color: #e0e0e0;
+  border-color: #333 !important;
+}
+
+body.dark-mode li, 
+body.dark-mode .event-card,
+body.dark-mode .mini-card {
+  background: #2a2a2a;
+  border-left-color: #555;
+  color: #fff;
+}
+
+body.dark-mode input, 
+body.dark-mode select {
+  background: #333;
+  color: #fff;
+  border: 1px solid #444;
+}
+
+body.dark-mode h1, 
+body.dark-mode h3,
+body.dark-mode .date-display {
+  color: #ffffff;
+}
+
+body.dark-mode .event-tag {
+  background: #444;
+  color: #fff;
+}
+
+body.dark-mode #themeToggle {
+  color: #fff;
+  border-color: #555;
+}
+
+/* Fix for Workload Label in Dark Mode */
+body.dark-mode #loadIndicatorContainer span {
+  color: #bbb !important;
+}
+
+/* Dark Mode Fixes for Grid and Lecture Form */
+body.dark-mode .day-cell strong {
+  color: #bbb !important;
+}
+
+body.dark-mode .mini-card {
+  background: #333 !important;
+  border-color: #444 !important;
+  color: #fff !important;
+}
+
+body.dark-mode .mini-card strong {
+  color: #fff !important;
+}
+
+body.dark-mode #lectureForm {
+  background: #1e1e1e !important;
+  border: 1px solid #333 !important;
+}
+
+body.dark-mode .time-label {
+  color: #aaa !important;
+}
+
+body.dark-mode #dayLabel {
+  color: #007bff; /* Keeps the active day highlighted */
+}
+
+/* --- MOBILE & RESPONSIVE TWEAKS --- */
+@media (max-width: 600px) {
+  .add-event {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .code-name {
+    min-width: unset; /* Allow text to wrap on small screens */
+    font-size: 16px;
+  }
+
+  .main-info {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  #weeklyGrid {
+    grid-template-columns: 1fr; /* Stack days vertically on mobile */
+    min-width: unset;
+  }
+}
+
+/* --- DARK MODE VISIBILITY FIXES --- */
+body.dark-mode .day-cell strong {
+  color: #ffffff !important; /* Makes 'Mon, Tue, etc.' visible */
+}
+
+body.dark-mode .mini-card {
+  background: #333 !important;
+  color: #fff !important;
+  border-color: #555 !important;
+}
+
+body.dark-mode .mini-card strong {
+  color: #007bff !important; /* Highlights course codes in grid */
+}
+
+body.dark-mode #lectureForm, 
+body.dark-mode #inlineAddCourse {
+  background: #252525 !important;
+  color: #fff !important;
+  border: 1px solid #444 !important;
+}
+
+body.dark-mode .time-label {
+  color: #bbb !important; /* 'START', 'END' labels visible */
+}
+
+body.dark-mode input, 
+body.dark-mode select {
+  background: #2a2a2a;
+  color: #fff;
+  border: 1px solid #444;
+}
+
+.mini-card button.delete {
+  margin-left: auto;
+}
+
+/* ===== TRUE MOBILE VERSION IMPROVEMENTS ===== */
+@media (max-width: 480px) {
+  .container {
+    padding: 18px;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+
+  h1 {
+    font-size: 22px;
+    text-align: left;
+  }
+
+  .view-toggle {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .view-toggle button, .view-toggle button.delete {
+    flex: 1 1 45%;
+    font-size: 14px;
+    padding: 10px;
+    text-align: center;
+  }
+
+  /* Deadline cards stack cleaner */
+  .main-info {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .code-name {
+    font-size: 16px;
+    min-width: unset;
+    width: 100%;
+  }
+
+  .time-badge {
+    font-size: 14px;
+    padding: 4px 8px;
+  }
+
+  .venue-badge {
+    font-size: 12px;
+    padding: 3px 6px;
+  }
+
+  #weeklyGrid {
+    grid-template-columns: 1fr; /* 1 column grid on phone */
+  }
+
+  .mini-card {
+    font-size: 13px;
+    padding: 8px 10px;
+    border-left: 4px solid #888;
+  }
+
+  .mini-card button.delete {
+    font-size: 18px;
+    padding: 2px 6px;
+  }
+}
+

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Academic Awareness</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+</head>
+<body>
+
+<div class="container">
+  <div style="display: flex; justify-content: flex-end; margin-bottom: -30px;">
+    <button id="themeToggle" style="background: none; border: 1px solid #ccc; color: #333; padding: 5px 10px; font-size: 18px;">
+      🌙
+    </button>
+  </div>
+  <h1>Academic Awareness</h1>
+  <div id="loadIndicatorContainer" style="margin-bottom: 25px; padding: 20px; border-radius: 12px; background: #fff; border: 1px solid #eee; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+      <span style="font-weight: 700; color: #444; letter-spacing: 0.5px; font-size: 14px;">WEEKLY ACADEMIC LOAD</span>
+      <div id="workloadStatus" style="font-size: 16px;">Calculating...</div>
+    </div>
+    <div style="width: 100%; background: #e0e0e0; height: 10px; border-radius: 20px; overflow: hidden;">
+      <div id="loadProgressBar" style="width:0%; height:100%; background:#111; border-radius:20px; transition:0.8s;"></div>
+
+    </div>
+  </div>
+
+  <div id="eventInputSection" class="add-event">
+    <select id="courseSelect"></select>
+    <select id="type">
+      <option>Assignment</option>
+      <option>Quiz</option>
+      <option>Exam</option>
+      <option>Lab</option>
+    </select>
+    <input type="date" id="date" />
+    <div class="time-group">
+      <span class="time-label">Time (Optional)</span>
+      <input type="time" id="time" />
+    </div>
+    <button onclick="addEvent()">Add Event</button>
+  </div>
+
+  <div id="inlineAddCourse" style="display:none; margin-top:15px; background:#f9f9f9; padding:15px; border: 1px dashed #ccc; border-radius:6px;">
+    <div style="display:flex; flex-direction: column; gap:8px;">
+      <div style="display:flex; gap:8px;">
+        <input id="inlineCourseCode" placeholder="Code (e.g. CS101)" style="flex: 1;" />
+        <input id="inlineCourseName" placeholder="Course Name" style="flex: 2;" />
+        <button onclick="addCourseInline()">Add Course</button>
+      </div>
+    </div>
+  </div>
+  <hr />
+
+  <div class="view-toggle" style="margin-bottom: 20px; display: flex; gap: 10px; align-items: center;">
+    <button id="listViewBtn">Deadlines</button>
+    <button id="timetableViewBtn">Timetable</button>
+    <button onclick="exportToICS()" style="background: #34a853; font-size: 13px; padding: 8px 12px;">
+      📅 Export to Calendar
+    </button>
+  </div>
+
+  <div id="listView">
+    <div id="todaySection"><h3>Today</h3><ul id="today"></ul></div>
+    <div id="weekSection"><h3>This Week</h3><ul id="week"></ul></div>
+    <div id="laterSection">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h3>Later</h3>
+        <select id="courseFilter" style="display:none; font-size: 12px; padding: 4px; margin-bottom: 5px;">
+          <option value="all">All Courses</option>
+        </select>
+      </div>
+      <ul id="later"></ul>
+    </div>
+    <div id="pastSection"><h3>Past</h3><ul id="past"></ul></div>
+  </div>
+
+  <div id="timetableView" style="display:none; margin-top:15px;">
+    <button id="lectureExpandBtn">Add Lecture</button>
+    
+    <div id="lectureForm" style="display:none; margin-top:12px; background:#f9f9f9; padding:15px; border-radius:6px;">
+      <div class="add-event">
+        <select id="lectureCourseSelect"></select>
+        <select id="lectureDay">
+          <option value="">Day</option>
+          <option>Mon</option><option>Tue</option><option>Wed</option>
+          <option>Thu</option><option>Fri</option><option>Sat</option><option>Sun</option>
+        </select>
+        <div class="time-group"><span class="time-label">Start</span><input type="time" id="lectureStart" /></div>
+        <div class="time-group"><span class="time-label">End</span><input type="time" id="lectureEnd" /></div>
+        <div class="time-group"><span class="time-label">Venue (Optional)</span><input type="text" id="lectureVenue" placeholder="e.g. A1-101" /></div>
+        <button onclick="addLecture()">Save</button>
+      </div>
+    </div>
+
+    <h3>Lecture Schedule — <span id="dayLabel"></span></h3>
+    <div id="timetable"></div>
+    
+    <button id="fullWeekBtn" style="margin-top:20px;">View Full Week</button>
+    <div id="weeklyGridContainer" style="overflow-x: auto; width: 100%;">
+        <div id="weeklyGrid" style="display:none; margin-top:15px;"></div>
+    </div>
+  </div>
+
+  <hr />
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px;">
+    <h3>Manage Courses</h3>
+    <a href="https://lms.iitmandi.ac.in/my/courses.php" target="_blank" 
+       style="text-decoration: none; font-weight: bold; color: #007bff; font-size: 14px; background: #e3f2fd; padding: 6px 12px; border-radius: 6px;">
+       🌐 Open IIT Mandi LMS
+    </a>
+  </div>
+  <ul id="courseList"></ul>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
